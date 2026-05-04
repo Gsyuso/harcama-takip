@@ -1,0 +1,53 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Harcama Takip</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card>
+    <ion-card-content>
+      <ion-item>
+        <ion-input label="Harcama Adı" labelPlacement="floating" [(ngModel)]="ad"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input label="Tutar (TL)" labelPlacement="floating" type="number" [(ngModel)]="tutar"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-select label="Kategori" labelPlacement="floating" [(ngModel)]="kategori" placeholder="Seçiniz">
+          <ion-select-option value="Mutfak">Mutfak</ion-select-option>
+          <ion-select-option value="Eğlence">Eğlence</ion-select-option>
+          <ion-select-option value="Ulaşım">Ulaşım</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-button expand="block" class="ion-margin-top" (click)="ekle()">Ekle</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list>
+  <ion-item-sliding *ngFor="let h of harcamalar">
+    
+    <ion-item>
+      <ion-badge slot="start" [color]="getRenk(h.kategori)"> </ion-badge>
+      
+      <ion-label>
+        <h2 [style.color]="'var(--ion-color-' + getRenk(h.kategori) + ')'">{{ h.ad }}</h2>
+        <p>{{ h.kategori }} - {{ h.tarih }}</p>
+      </ion-label>
+      <ion-note slot="end" style="font-weight: bold;">{{ h.tutar }} TL</ion-note>
+    </ion-item>
+
+    <ion-item-options side="end">
+      <ion-item-option color="danger" (click)="silOnayi(h.id)">Sil</ion-item-option>
+    </ion-item-options>
+  </ion-item-sliding>
+</ion-list>
+
+  <ion-card color="light">
+    <ion-card-content>
+      <h2 style="text-align: center; font-weight: bold;">
+        Toplam: {{ toplamHesapla() }} TL
+      </h2>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
